@@ -28,7 +28,7 @@ const ExploreTrips = () => {
 
   /* ================= FILTER STATES ================= */
   const [search, setSearch] = useState("");
-  const [budgetRange, setBudgetRange] = useState(50000);
+  const [budgetRange, setBudgetRange] = useState(preferredBudget);
   const [onlyAvailable, setOnlyAvailable] = useState(false);
   const [status, setStatus] = useState("ALL");
   const [showFilters, setShowFilters] = useState(false);
