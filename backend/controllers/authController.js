@@ -17,6 +17,13 @@ const generateToken = (id) => {
 ===================== */
 export const registerUser = async (req, res) => {
   try {
+    if (!process.env.JWT_SECRET) {
+      console.error("Register Error: JWT_SECRET is not configured");
+      return res.status(500).json({
+        message: "Registration is temporarily unavailable due to a server configuration issue.",
+      });
+    }
+
     const { name, email, password } = req.body;
 
     const userExists = await User.findOne({ email });
@@ -64,6 +71,9 @@ export const registerUser = async (req, res) => {
     });
   } catch (error) {
     console.error("❌ Register Error:", error);
+    if (error.code === 11000) {
+      return res.status(400).json({ message: "User already exists" });
+    }
     res.status(500).json({ message: "Registration failed" });
   }
 };
