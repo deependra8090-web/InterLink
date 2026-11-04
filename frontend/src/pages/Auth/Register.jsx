@@ -79,6 +79,7 @@ const Register = () => {
             type="email"
             name="email"
             placeholder="Email address"
+            autoComplete="username"
             value={formData.email}
             onChange={handleChange}
             required
