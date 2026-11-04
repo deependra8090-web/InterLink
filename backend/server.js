@@ -1,3 +1,4 @@
+
 import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
@@ -19,25 +20,6 @@ dotenv.config();
 
 const PORT = process.env.PORT || 5000;
 
-const startServer = async () => {
-  try {
-    // Wait until MongoDB connects
-    await connectDB();
-
-    // Start accepting requests only after DB connection
-    server.listen(PORT, () => {
-      console.log(`🚀 Server running on port ${PORT}`);
-    });
-  } catch (error) {
-    console.error("Server startup failed:", error);
-    process.exit(1);
-  }
-};
-
-startServer();
-
-
-
 const app = express();
 
 /* ======================
@@ -50,25 +32,26 @@ const allowedOrigins = [
 ];
 
 /* ======================
-   CORS (FIXED)
+   CORS
 ====================== */
-app.use(cors({
-  origin: function (origin, callback) {
-    // allow Postman / curl
-    if (!origin) return callback(null, true);
+app.use(
+  cors({
+    origin: function (origin, callback) {
+      // Allow Postman / curl
+      if (!origin) return callback(null, true);
 
-    if (allowedOrigins.includes(origin)) {
-      return callback(null, true);
-    }
+      if (allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
 
-    console.log("❌ Blocked by CORS:", origin);
-    return callback(new Error("Not allowed by CORS"));
-  },
-  credentials: true,
-  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-}));
+      console.log("Blocked by CORS:", origin);
+      return callback(new Error("Not allowed by CORS"));
+    },
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+  })
+);
 
-// IMPORTANT: handle preflight requests
 app.options(/.*/, cors());
 
 /* ======================
@@ -107,7 +90,6 @@ app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/trips", tripRoutes);
 app.use("/api/messages", messageRoutes);
-app.use("/api/users", userRoutes);
 
 /* ======================
    TEST EMAIL ROUTE
@@ -122,7 +104,7 @@ app.get("/api/test-email", async (req, res) => {
 
     res.json({ message: "Email sent successfully" });
   } catch (error) {
-    console.error("❌ Test email failed:", error.message);
+    console.error("Test email failed:", error.message);
     res.status(500).json({ message: "Email failed" });
   }
 });
@@ -148,8 +130,17 @@ socketHandler(io);
 /* ======================
    START SERVER
 ====================== */
- PORT = process.env.PORT || 5000;
+const startServer = async () => {
+  try {
+    await connectDB();
 
-server.listen(PORT, () => {
-  console.log(`🚀 Server running on port ${PORT}`);
-});
+    server.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error("Server startup failed:", error);
+    process.exit(1);
+  }
+};
+
+startServer();
