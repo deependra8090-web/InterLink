@@ -15,6 +15,7 @@ import messageRoutes from "./routes/messageRoutes.js";
 import socketHandler from "./socket/socket.js";
 import userRoutes from "./routes/userRoutes.js";
 import sendEmail from "./utils/sendEmail.js";
+import locationRoutes from "./routes/locationRoutes.js";
 
 dotenv.config();
 
@@ -90,6 +91,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/trips", tripRoutes);
 app.use("/api/messages", messageRoutes);
+app.use("/api/locations", locationRoutes);
 
 /* ======================
    TEST EMAIL ROUTE
