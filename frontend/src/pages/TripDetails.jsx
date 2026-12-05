@@ -35,6 +35,12 @@ const TripDetails = () => {
 
   /* ================= JOIN ================= */
   const handleJoinTrip = async () => {
+     // Check if user is logged in
+  if (!user) {
+    toast.info("Please login to join this trip");
+    navigate("/login");
+    return;
+  }
     try {
       setJoining(true);
       await api.post(`/trips/join/${trip._id}`);

@@ -89,10 +89,11 @@ function App() {
   path="/ai-recommendations"
   element={<AIRecommendations />}
 />
+<Route path="/trip/:id" element={<TripDetails />} />
           <Route element={<ProtectedRoute />}>
             <Route element={<ProtectedLayout />}>
               <Route path="/create-trip" element={<CreateTrip />} />
-              <Route path="/trip/:id" element={<TripDetails />} />
+              
               <Route path="/edit-trip/:id" element={<EditTrip />} />
               <Route path="/chat/:tripId" element={<Chat />} />
               <Route path="/profile" element={<Profile />} />
