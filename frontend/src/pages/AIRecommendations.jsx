@@ -1,8 +1,7 @@
 
 import React, { useState, useContext } from "react";
 import { useNavigate } from "react-router-dom";
-import { toast } from "react-toastify";
-
+import toast from "react-hot-toast";
 import { AuthContext } from "../context/AuthContext";
 import MatchRecommendations from "../components/MatchRecommendations";
 
