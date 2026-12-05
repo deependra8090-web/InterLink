@@ -225,12 +225,18 @@ const AIRecommendations = () => {
             />
 
             <button
-              type="submit"
-              className="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-4 rounded-xl transition"
-            >
-              Get AI Recommendations
-            </button>
-
+  type="submit"
+  onClick={(e) => {
+    if (!user) {
+      e.preventDefault();
+      toast.info("Please login to get AI recommendations");
+      navigate("/login");
+    }
+  }}
+  className="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-4 rounded-xl transition"
+>
+  Get AI Recommendations
+</button>
           </form>
         </div>
 
