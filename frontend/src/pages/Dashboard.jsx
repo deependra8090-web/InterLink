@@ -56,7 +56,7 @@ const Dashboard = () => {
   )}
       {!user && (
                <button
-      onClick={() => navigate("/login")}
+      onClick={() => navigate("/ai-recommendations")}
       className="bg-purple-600 hover:bg-purple-700 text-white font-semibold px-10 py-4 rounded-full text-lg transition"
     >
       AI Recommendations
