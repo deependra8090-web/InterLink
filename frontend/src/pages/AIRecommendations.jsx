@@ -35,7 +35,6 @@ const AIRecommendations = () => {
 
     // Check authentication
     if (!user) {
-      toast.info("Please login to get AI recommendations");
       navigate("/login");
       return;
     }
