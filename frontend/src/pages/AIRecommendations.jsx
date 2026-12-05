@@ -157,6 +157,7 @@ const AIRecommendations = () => {
 
             <button
               type="submit"
+              onClick={handleSubmit}
               className="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-4 rounded-xl transition"
             >
               Get AI Recommendations
