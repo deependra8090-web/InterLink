@@ -37,7 +37,7 @@ const TripDetails = () => {
   const handleJoinTrip = async () => {
      // Check if user is logged in
   if (!user) {
-    toast.info("Please login to join this trip");
+    toast("Please login to join this trip");
     navigate("/login");
     return;
   }

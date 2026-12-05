@@ -34,6 +34,7 @@ const AIRecommendations = () => {
 
     // Check authentication
     if (!user) {
+      toast("Please login to save preferences");
       navigate("/login");
       return;
     }
